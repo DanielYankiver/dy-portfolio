@@ -6,6 +6,7 @@ const LINKS = [
   { label: './expertise', href: '#expertise' },
   { label: './experience', href: '#experience' },
   { label: './contact', href: '#contact' },
+  { label: './intro', href: '#/intro' },
 ];
 
 function useClock() {

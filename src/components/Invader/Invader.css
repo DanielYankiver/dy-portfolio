@@ -1,0 +1,22 @@
+.invader {
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(51, 255, 102, 0.5));
+}
+
+.invader__f1 {
+  animation: invader-flip-a 0.9s steps(1) infinite;
+}
+
+.invader__f2 {
+  animation: invader-flip-b 0.9s steps(1) infinite;
+}
+
+@keyframes invader-flip-a {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes invader-flip-b {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}

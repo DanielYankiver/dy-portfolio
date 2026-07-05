@@ -1,8 +1,28 @@
 .footer {
-  padding: 24px;
+  padding: 20px 24px 24px;
   text-align: center;
   border-top: 1px solid var(--border);
   background: var(--panel-bar);
+}
+
+.footer__fleet {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 22px;
+  margin-bottom: 14px;
+  color: var(--green);
+  animation: fleet-march 8s ease-in-out infinite alternate;
+}
+
+.footer__invader--amber {
+  color: var(--amber);
+  filter: drop-shadow(0 0 4px rgba(255, 176, 0, 0.5));
+}
+
+@keyframes fleet-march {
+  from { transform: translateX(-28px); }
+  to { transform: translateX(28px); }
 }
 
 .footer p {

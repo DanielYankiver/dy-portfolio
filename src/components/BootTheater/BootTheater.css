@@ -1,0 +1,157 @@
+.theater {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+}
+
+.theater__crawl-phase {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* "A long time ago..." teaser, fades out before the crawl arrives */
+.theater__longago {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--green);
+  text-shadow: var(--glow);
+  opacity: 0;
+  animation: longago 4.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes longago {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- The crawl ---------- */
+
+.crawl-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 420px;
+  perspective-origin: 50% 30%;
+  overflow: hidden;
+}
+
+.crawl {
+  position: absolute;
+  left: 50%;
+  bottom: -20vh;
+  width: min(620px, 84vw);
+  margin-left: max(-310px, -42vw);
+  transform-origin: 50% 100%;
+  transform: rotateX(58deg) translateY(100%);
+  animation: crawl 55s linear 4.5s forwards;
+  text-align: justify;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  line-height: 1.7;
+  color: #ffe81f;
+  opacity: 0;
+}
+
+@keyframes crawl {
+  0% {
+    transform: rotateX(58deg) translateY(90%);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(58deg) translateY(-220%);
+    opacity: 1;
+  }
+}
+
+.crawl__episode {
+  text-align: center;
+  font-size: 1.2em;
+  letter-spacing: 0.3em;
+  margin: 0 0 8px;
+}
+
+.crawl__title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.4em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0 0 40px;
+}
+
+/* ---------- Chrome around the crawl ---------- */
+
+.theater__fleet {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+  color: var(--green);
+  animation: fleet-march 9s ease-in-out infinite alternate;
+}
+
+.theater__invader--amber {
+  color: var(--amber);
+  filter: drop-shadow(0 0 4px rgba(255, 176, 0, 0.5));
+}
+
+@keyframes fleet-march {
+  from { transform: translateX(-36px); }
+  to { transform: translateX(36px); }
+}
+
+.theater__controls {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 0 16px;
+}
+
+.theater__btn {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  background: rgba(6, 8, 6, 0.8);
+  border: 1px solid var(--border-bright);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.theater__btn:hover {
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(51, 255, 102, 0.5);
+}
+
+.theater__btn--alt {
+  color: var(--amber);
+  border-color: rgba(255, 176, 0, 0.5);
+}
+
+.theater__btn--alt:hover {
+  background: var(--amber);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(255, 176, 0, 0.5);
+}

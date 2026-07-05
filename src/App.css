@@ -49,6 +49,8 @@
 /* ---------- Screen power-on after boot ---------- */
 
 .screen {
+  position: relative;
+  z-index: 1;
   animation: screen-on 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   transform-origin: center center;
 }
