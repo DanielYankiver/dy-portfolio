@@ -1,53 +1,55 @@
-.contact {
-  padding: var(--section-padding);
-  background-color: var(--color-bg-alt);
-}
-
-.contact__inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  text-align: center;
-}
-
 .contact__copy {
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  margin: 16px 0 48px;
+  margin: 0 0 20px;
+  color: var(--text);
 }
 
-.contact__links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+.contact__links li + li {
+  border-top: 1px dashed var(--border);
 }
 
 .contact__links a {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 20px 28px;
-  min-width: 200px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  transition: background 0.15s, color 0.15s;
+}
+
+@media (max-width: 640px) {
+  .contact__label {
+    min-width: 90px;
+  }
+  .contact__links a {
+    font-size: 1.1rem;
+  }
 }
 
 .contact__links a:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
+  background: var(--green);
+}
+
+.contact__links a:hover .contact__label,
+.contact__links a:hover .contact__value,
+.contact__links a:hover .contact__arrow {
+  color: var(--bg);
+  text-shadow: none;
 }
 
 .contact__label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--amber);
+  min-width: 110px;
+}
+
+.contact__arrow {
+  color: var(--text-muted);
 }
 
 .contact__value {
-  font-size: 0.95rem;
-  font-weight: 500;
+  color: var(--green);
+  text-shadow: var(--glow);
+  word-break: break-all;
 }

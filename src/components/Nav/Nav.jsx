@@ -1,31 +1,31 @@
 import { useEffect, useState } from 'react';
-import { profile } from '../../data/content';
 import './Nav.css';
 
 const LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: './work', href: '#work' },
+  { label: './expertise', href: '#expertise' },
+  { label: './experience', href: '#experience' },
+  { label: './contact', href: '#contact' },
 ];
 
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
+function useClock() {
+  const [now, setNow] = useState(new Date());
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
   }, []);
+  return now.toLocaleTimeString('en-US', { hour12: false });
+}
+
+function Nav() {
+  const clock = useClock();
 
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+    <header className="nav">
       <nav className="nav__inner">
         <a href="#top" className="nav__brand">
-          {profile.name}
+          DY-OS<span className="nav__version">//v2.0</span>
         </a>
-
         <ul className="nav__links">
           {LINKS.map((link) => (
             <li key={link.href}>
@@ -33,29 +33,8 @@ function Nav() {
             </li>
           ))}
         </ul>
-
-        <button
-          className={`nav__toggle ${open ? 'nav__toggle--open' : ''}`}
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <span className="nav__clock">{clock}</span>
       </nav>
-
-      {open && (
-        <ul className="nav__mobile">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={() => setOpen(false)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </header>
   );
 }

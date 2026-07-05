@@ -1,45 +1,28 @@
-import { motion } from 'framer-motion';
 import { experience } from '../../data/content';
+import TermWindow from '../TermWindow/TermWindow';
 import './Experience.css';
 
 function Experience() {
   return (
-    <section id="experience" className="experience">
-      <div className="experience__inner">
-        <motion.h2
-          className="section-heading"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-        >
-          Experience
-        </motion.h2>
-
-        <ol className="timeline">
-          {experience.map((entry, index) => (
-            <motion.li
-              key={`${entry.company}-${entry.period}`}
-              className="timeline__item"
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-            >
-              <div className="timeline__dot" />
-              <div className="timeline__content">
-                <p className="timeline__period">{entry.period}</p>
-                <h3 className="timeline__role">{entry.role}</h3>
-                <p className="timeline__company">
-                  {entry.company}
+    <section id="experience" className="section">
+      <h2 className="section-heading">tail -f ~/experience.log</h2>
+      <TermWindow title="~/experience.log">
+        <ol className="log">
+          {experience.map((entry) => (
+            <li key={`${entry.company}-${entry.period}`} className="log__entry">
+              <p className="log__period">[{entry.period}]</p>
+              <h3 className="log__role">
+                {entry.role}
+                <span className="log__company">
+                  {' '}@ {entry.company}
                   {entry.location ? ` · ${entry.location}` : ''}
-                </p>
-                <p className="timeline__description">{entry.description}</p>
-              </div>
-            </motion.li>
+                </span>
+              </h3>
+              <p className="log__description">{entry.description}</p>
+            </li>
           ))}
         </ol>
-      </div>
+      </TermWindow>
     </section>
   );
 }

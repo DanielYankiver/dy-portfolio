@@ -1,11 +1,20 @@
 .footer {
-  padding: 32px 24px;
+  padding: 24px;
   text-align: center;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
+  background: var(--panel-bar);
 }
 
 .footer p {
-  font-size: 0.82rem;
-  color: var(--color-text-dim);
   margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.footer__cursor {
+  color: var(--green);
+  margin-left: 4px;
+  animation: blink 1.1s steps(1) infinite;
 }
